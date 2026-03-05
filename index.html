@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>两性关系动态测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex items-center justify-center selection:bg-gray-200">
+    <div id="app" class="w-full max-w-2xl px-6 py-12">
+        <div id="start-screen" class="view-state active flex flex-col items-center text-center space-y-8">
+            <div class="w-16 h-16 bg-black text-white rounded-2xl flex items-center justify-center shadow-lg">
+                <i data-lucide="heart" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-4">
+                <h1 class="text-3xl font-semibold tracking-tight text-gray-900">恋爱关系动态测试</h1>
+                <p class="text-gray-500 max-w-md mx-auto leading-relaxed">
+                    在两性关系中，你是掌握节奏的“主导者”，还是温柔包容的“顺从者”？通过几个简单的问题，探索你的恋爱人格。
+                </p>
+            </div>
+            <button id="start-btn" class="px-8 py-3 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 shadow-md">
+                开始测试
+            </button>
+        </div>
+
+        <div id="quiz-screen" class="view-state hidden flex-col space-y-8">
+            <div class="flex items-center justify-between text-sm font-medium text-gray-400">
+                <span id="question-progress">1 / 10</span>
+                <div class="w-32 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-black rounded-full transition-all duration-500 w-0"></div>
+                </div>
+            </div>
+            
+            <div id="question-container" class="space-y-8 fade-in">
+                <h2 id="question-text" class="text-2xl font-semibold text-gray-900 leading-snug"></h2>
+                <div id="options-container" class="space-y-3">
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="view-state hidden flex-col items-center text-center space-y-8">
+            <div id="result-icon" class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center shadow-inner">
+            </div>
+            <div class="space-y-4">
+                <h2 class="text-sm font-semibold tracking-widest text-gray-400 uppercase">测试结果</h2>
+                <h1 id="result-title" class="text-3xl font-bold text-gray-900"></h1>
+                <p id="result-desc" class="text-gray-600 max-w-lg mx-auto leading-relaxed text-left p-6 bg-white rounded-2xl shadow-sm border border-gray-100"></p>
+            </div>
+            <button id="restart-btn" class="px-8 py-3 bg-white border border-gray-200 text-gray-900 rounded-full font-medium hover:bg-gray-50 transition-all duration-300 shadow-sm flex items-center space-x-2">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>重新测试</span>
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
